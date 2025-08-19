@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color tokens to match enhanced design brief with blue primary and green secondary */
+  --background: #ffffff;
+  --foreground: #1e3a8a;
+  --card: #f0f9ff;
+  --card-foreground: #1e3a8a;
+  --popover: #ffffff;
+  --popover-foreground: #1e3a8a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  /* Updated secondary color from pink to vibrant green */
+  --secondary: #16a34a;
+  --secondary-foreground: #ffffff;
+  --muted: #f0f9ff;
+  --muted-foreground: #1e3a8a;
+  /* Updated accent color to golden yellow */
+  --accent: #fbbf24;
+  --accent-foreground: #1e3a8a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #d1d5db;
+  --input: #ffffff;
+  --ring: rgba(37, 99, 235, 0.5);
+  /* Updated chart colors to include new green and yellow */
+  --chart-1: #2563eb;
+  --chart-2: #16a34a;
+  --chart-3: #fbbf24;
+  --chart-4: #dc2626;
+  --chart-5: #1e3a8a;
+  --radius: 0.5rem;
+  --sidebar: #f0f9ff;
+  --sidebar-foreground: #1e3a8a;
+  --sidebar-primary: #2563eb;
+  --sidebar-primary-foreground: #ffffff;
+  /* Updated sidebar accent to green */
+  --sidebar-accent: #16a34a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #d1d5db;
+  --sidebar-ring: rgba(37, 99, 235, 0.5);
+  --font-space-grotesk: "Space Grotesk", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+}
+
+.dark {
+  /* Enhanced dark theme colors for better contrast and modern aesthetics with blue primary and green secondary */
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: #1e293b;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  /* Updated dark theme secondary color to green */
+  --secondary: #16a34a;
+  --secondary-foreground: #ffffff;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  /* Updated dark theme accent color to golden yellow */
+  --accent: #fbbf24;
+  --accent-foreground: #0f172a;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #334155;
+  --input: #1e293b;
+  --ring: rgba(37, 99, 235, 0.5);
+  /* Updated dark theme chart colors */
+  --chart-1: #2563eb;
+  --chart-2: #16a34a;
+  --chart-3: #fbbf24;
+  --chart-4: #dc2626;
+  --chart-5: #4b5563;
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #0f172a;
+  --sidebar-primary-foreground: #f1f5f9;
+  /* Updated dark theme sidebar accent to green */
+  --sidebar-accent: #16a34a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #334155;
+  --sidebar-ring: rgba(37, 99, 235, 0.5);
+}
+
+@theme inline {
+  /* Updated font configuration with Space Grotesk and DM Sans */
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-space-grotesk);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-300;
+  }
+
+  /* Enhanced animations and modern design elements with sophisticated effects */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Enhanced button hover animations with sophisticated scale and shadow effects */
+  .btn-hover {
+    @apply transition-all duration-300 ease-out transform hover:scale-105 hover:shadow-2xl hover:shadow-primary/25 active:scale-95;
+  }
+
+  /* Card hover effects with enhanced shadows and subtle lift */
+  .card-hover {
+    @apply transition-all duration-500 ease-out hover:shadow-2xl hover:-translate-y-3 hover:shadow-primary/15 hover:border-primary/20;
+  }
+
+  /* Gradient text effect with blue and green colors */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent font-bold;
+  }
+
+  /* Modern glass morphism effect with enhanced blur */
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/20 dark:bg-black/20 border border-white/30 dark:border-white/10 shadow-xl;
+  }
+
+  /* Enhanced focus states with better visibility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-4 focus:ring-primary/30 focus:ring-offset-2 focus:ring-offset-background transition-all duration-200;
+  }
+
+  /* Sophisticated gradient backgrounds */
+  .gradient-bg {
+    @apply bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5;
+  }
+
+  /* Enhanced text hierarchy */
+  .text-hero {
+    @apply text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight tracking-tight;
+  }
+
+  .text-section-title {
+    @apply text-3xl md:text-4xl font-serif font-bold leading-tight;
+  }
+
+  .text-card-title {
+    @apply text-xl md:text-2xl font-serif font-semibold leading-snug;
+  }
+
+  /* Micro-interaction enhancements */
+  .interactive-element {
+    @apply transition-all duration-300 ease-out hover:scale-102 active:scale-98;
+  }
+
+  /* Enhanced shadow system */
+  .shadow-soft {
+    @apply shadow-lg shadow-primary/10;
+  }
+
+  .shadow-medium {
+    @apply shadow-xl shadow-primary/15;
+  }
+
+  .shadow-strong {
+    @apply shadow-2xl shadow-primary/20;
+  }
+}
